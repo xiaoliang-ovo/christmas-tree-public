@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#091321" />
+    <meta name="application-version" content="0.12.0" />
+    <meta name="description" content="一棵可以自己改文字和照片的雪夜圣诞树：点开就是你的回忆，人人都能自行编辑。" />
+    <title>雪夜来信 · 可编辑圣诞树</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./night-v5/night.css?v=1200" />
+    <link rel="stylesheet" href="./night-v5/galaxy.css?v=1200" />
+    <link rel="stylesheet" href="./night-v5/our-atmosphere.css?v=1200" />
+    <link rel="stylesheet" href="./night-v5/our-surprises.css?v=1200" />
+    <link rel="stylesheet" href="./night-v5/our-star-gallery.css?v=1200" />
+ <link rel="stylesheet" href="./night-v5/our-top-eggs.css?v=1200" />
+    <link rel="stylesheet" href="./night-v5/our-gesture.css?v=1200" />
+    <link rel="stylesheet" href="./night-v5/our-public-editor.css?v=1200" />
+    <script defer src="./night-v5/art.js?v=1200"></script>
+    <script defer src="./night-v5/horizon.js?v=1200"></script>
+    <script defer src="./night-v5/deer.js?v=1200"></script>
+    <script defer src="./night-v5/meteor-field.js?v=1200"></script>
+    <script defer src="./night-v5/cosmos.js?v=1200"></script>
+    <script defer src="./night-v5/starlight.js?v=1200"></script>
+    <script defer src="./night-v5/skyfire.js?v=1200"></script>
+    <script defer src="./night-v5/photons.js?v=1200"></script>
+    <script defer src="./night-v5/scene.js?v=1200"></script>
+    <script defer src="./night-v5/tracker-core.js?v=1200"></script>
+    <script defer src="./night-v5/hands.js?v=1200"></script>
+    <script defer src="./night-v5/music.js?v=1200"></script>
+    <script defer src="./night-v5/vendor/pako-inflate.js?v=1200"></script>
+    <script defer src="./night-v5/greetings.js?v=1200"></script>
+    <script defer src="./night-v5/galaxy.js?v=1200"></script>
+    <script defer src="./night-v5/our-public-data.js?v=1200"></script>
+    <script defer src="./night-v5/our-interlude-config.js?v=1200"></script>
+    <script defer src="./night-v5/our-intro.js?v=1200"></script>
+    <script defer src="./night-v5/experience.js?v=1200"></script>
+    <script defer src="./night-v5/our-atmosphere.js?v=1200"></script>
+    <script defer src="./night-v5/our-hanzi-data.js?v=1200"></script>
+    <script defer src="./night-v5/our-interlude.js?v=1200"></script>
+    <script defer src="./night-v5/our-codeflow-data.js?v=1200"></script>
+    <script defer src="./night-v5/our-codeflow.js?v=1200"></script>
+    <script defer src="./night-v5/our-topview.js?v=1200"></script>
+    <script defer src="./night-v5/our-finalbase.js?v=1200"></script>
+    <script defer src="./night-v5/our-surprises-config.js?v=1200"></script>
+    <script defer src="./night-v5/our-surprises.js?v=1200"></script>
+    <script defer src="./night-v5/our-star-config.js?v=1200"></script>
+    <script defer src="./night-v5/our-star-gallery.js?v=1200"></script>
+ <script defer src="./night-v5/our-top-eggs.js?v=1200"></script>
+    <script defer src="./night-v5/our-public-editor.js?v=1200"></script>
+  </head>
+  <body class="noel-intro-on">
+    <main class="room">
+      <section id="stage" aria-label="雪夜中的光子圣诞树" data-camera="off" data-phase="gather">
+        <canvas id="land" class="art-layer" aria-hidden="true"></canvas>
+        <canvas id="photons" class="art-layer" aria-hidden="true"></canvas>
+        <canvas id="air" class="art-layer" aria-hidden="true"></canvas>
+        <div id="objects" role="group" aria-label="可以拾取的星屑和顶星"></div>
+        <p id="formed-wish" aria-live="polite" hidden></p>
+      </section>
+      <header class="top">
+        <div class="masthead">
+          <div class="nameplate">
+            <span class="sigil" aria-hidden="true"></span>
+            <h1>点亮你的专属圣诞树</h1>
+          </div>
+          <div class="field-guide" aria-live="polite" aria-atomic="true">
+            <p id="hint">靠近星屑看颜色，轻点或拖向树身。右上角 ✎ 可改文字和照片。</p>
+          </div>
+          <div class="stage-actions">
+            <button id="back-stage" type="button" class="link-button" hidden>返回</button
+            ><button id="next-stage" type="button" class="stage-link">
+              选好颜色 <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="tools">
+          <button
+            id="sound"
+            class="icon-button"
+            type="button"
+            aria-label="关闭音乐"
+            aria-pressed="true"
+            title="关闭音乐"
+          >
+            <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button id="camera-toggle" class="camera-button" type="button" aria-pressed="false">
+            <span class="camera-icon" aria-hidden="true"></span><span id="camera-label">开启手势</span>
+          </button>
+          <p id="camera-status" role="status"></p>
+        </div>
+      </header>
+      <footer class="bottom" hidden>
+        <div class="journey-actions">
+          <button id="replay-tree" class="link-button" type="button">重看成树</button>
+          <button id="open-galaxy" class="link-button" type="button" aria-pressed="false">展开星河</button>
+        </div>
+      </footer>
+      <aside id="hand-monitor" aria-label="手势取景" data-open="true" data-live="false" data-state="off">
+        <div id="camera-frame">
+          <video id="camera" muted playsinline autoplay aria-label="本机摄像头镜像预览" aria-hidden="true"></video>
+          <span class="monitor-label"><i aria-hidden="true"></i><span id="monitor-title">手势取景</span></span>
+          <div id="monitor-panel">
+            <button id="monitor-action" type="button" aria-describedby="monitor-message">
+              <span class="camera-icon" aria-hidden="true"></span><span id="monitor-action-label">开启摄像头</span>
+            </button>
+            <p id="monitor-message">镜像画面仅在本机显示</p>
+          </div>
+        </div>
+        <button id="toggle-preview" class="link-button" type="button" aria-controls="camera-frame" aria-expanded="true" hidden>收起手势小窗</button>
+      </aside>
+      <dialog id="greeting" aria-labelledby="letter-heading">
+        <div class="card-head">
+          <h2 id="letter-heading">把这棵树送给你</h2>
+          <button class="close" id="close-letter" type="button" aria-label="回到雪夜"></button>
+        </div>
+        <div class="inputs">
+          <label
+            >送给<input id="field-to" maxlength="48" placeholder="朋友的名字" autocomplete="off"
+          /></label>
+          <label
+            >署名<input id="field-from" maxlength="48" placeholder="你的名字" autocomplete="off"
+          /></label>
+          <label class="wide"
+            >祝福<textarea id="field-wish" maxlength="360" rows="3" placeholder="想对朋友说的话"></textarea>
+          </label>
+          <div class="wide photo-options">
+            <img id="photo-thumbnail" alt="已选择的照片" hidden />
+            <button class="link-button" data-photo-pick type="button">选照片随祝福分享</button>
+            <button class="link-button" data-photo-remove type="button" hidden>移除照片</button>
+          </div>
+        </div>
+        <div class="exports">
+          <button id="save-html" class="action" type="button">保存独立 HTML</button
+          ><button id="preview-letter" class="link-button" type="button">看收件效果 ↗</button>
+        </div>
+        <div class="export-note">
+          <a class="another-tree" href="./" target="_blank" rel="noopener">再点亮一棵 ↗</a
+          ><span role="status" id="export-status">保存后，朋友可以用浏览器打开收到的 HTML 文件。</span>
+        </div>
+      </dialog>
+      <input id="galaxy-photo" type="file" accept="image/*" hidden />
+      <noscript>请开启浏览器的 JavaScript 来点亮这棵光树。</noscript>
+    </main>
+  <script type="application/json" id="sky-example">{"v":6,"t":"rose","a":0.36,"n":["","愿这个冬天，有光落在你身上。",""],"d":[["silver",0.57],["rose",0.34],["silver",0.76],["apricot",0.48],["amber",0.66],["silver",0.26],["rose",0.26]],"o":[],"g":"meteor","p":""}</script>
+  <script>try{sessionStorage.removeItem('christmas-sky-film-11');}catch(e){}</script>
+  </body>
+</html>

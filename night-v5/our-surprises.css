@@ -1,0 +1,119 @@
+/* v11.5 · five editable surprises anchored on the rotating tree + their dialog */
+#ourSurprises{ position:absolute; inset:0; z-index:1; pointer-events:none; opacity:0; transition:opacity .65s ease; }
+#ourSurprises.is-on{ opacity:1; }
+#ourSurprises .surprise-spot{
+  position:absolute; left:0; top:0; width:46px; height:46px; padding:0; margin:0; border:0;
+  background:transparent; cursor:pointer; pointer-events:none; opacity:0; transform-origin:50% 50%;
+  will-change:transform,opacity; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  z-index:1; outline:none;
+}
+#ourSurprises.is-on .surprise-spot{ pointer-events:auto; }
+.surprise-spot .surprise-halo{
+  position:absolute; left:-42%; top:-42%; width:184%; height:184%; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(255,218,150,.24) 0%, rgba(255,196,108,.11) 36%, rgba(255,190,90,0) 68%);
+  animation:surpriseHalo 3.8s ease-in-out infinite; animation-delay:calc(var(--i) * -.8s);
+}
+.surprise-spot svg{
+  position:relative; display:block; width:100%; height:100%; overflow:visible;
+  filter:drop-shadow(0 4px 9px rgba(0,0,0,.55)) drop-shadow(0 0 7px rgba(255,210,140,.20));
+  transform-origin:50% 56%; animation:surpriseBob 4.6s ease-in-out infinite; animation-delay:calc(var(--i) * -.72s);
+  transition:filter .22s ease;
+}
+.surprise-spot:hover svg, .surprise-spot:focus-visible svg{ filter:drop-shadow(0 4px 10px rgba(0,0,0,.5)) drop-shadow(0 0 15px rgba(255,225,165,.82)) brightness(1.1); }
+.surprise-spot:focus-visible{ outline:2px solid #f3d59d; outline-offset:5px; border-radius:50%; }
+.surprise-spot:active svg{ brightness:1.1; }
+.surprise-spot .surprise-num{
+  position:absolute; right:-1px; bottom:-1px; width:15px; height:15px; border-radius:50%;
+  background:rgba(8,11,16,.82); border:1px solid rgba(246,219,170,.55); color:#f4ddb2;
+  font:600 9px/14px ui-sans-serif,system-ui,sans-serif; text-align:center; letter-spacing:0; pointer-events:none;
+}
+@keyframes surpriseBob{ 0%,100%{ transform:translateY(0) rotate(-2.2deg);} 50%{ transform:translateY(-4px) rotate(2.4deg);} }
+@keyframes surpriseHalo{ 0%,100%{ transform:scale(.9); opacity:.62;} 50%{ transform:scale(1.12); opacity:1;} }
+@media (max-width:620px){
+  #ourSurprises .surprise-spot{ width:38px; height:38px; }
+  .surprise-spot .surprise-num{ width:13px; height:13px; font-size:8px; line-height:12px; }
+}
+
+/* ── surprise dialog ── */
+.surprise-dialog{
+  width:min(1000px, calc(100vw - 40px)); max-width:none; max-height:none; margin:auto; padding:0;
+  border:0; background:transparent; color:#f5ead8; overflow:visible;
+  font-family:var(--sans,'Microsoft YaHei',sans-serif);
+}
+.surprise-dialog::backdrop{
+  background:radial-gradient(ellipse at 50% 36%, rgba(10,15,23,.58), rgba(2,4,8,.90));
+  -webkit-backdrop-filter:blur(9px) saturate(.82); backdrop-filter:blur(9px) saturate(.82);
+}
+.surprise-dialog[open]{ animation:surpriseDialogIn .34s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes surpriseDialogIn{ from{ opacity:0; transform:translateY(16px) scale(.975);} to{ opacity:1; transform:none;} }
+.surprise-card{
+  position:relative; display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  background:linear-gradient(135deg,#121821 0%,#0b0e14 56%,#17130d 100%);
+  border:1px solid rgba(243,215,166,.27); border-radius:22px; overflow:hidden;
+  box-shadow:0 34px 110px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.38), inset 0 0 80px rgba(255,200,110,.045);
+  max-height:calc(100vh - 36px);
+}
+.surprise-figure{
+  position:relative; margin:0; min-height:min(68vh, 700px); background:radial-gradient(circle at 50% 42%, #2a1d13, #08090d 78%); overflow:hidden;
+}
+.surprise-figure::after{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  box-shadow:inset 0 0 90px rgba(2,4,8,.6); background:linear-gradient(90deg, rgba(0,0,0,.2), transparent 22%, transparent 82%, rgba(0,0,0,.24));
+}
+.surprise-figure img{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+.surprise-figure.is-missing img{ display:none; }
+.surprise-figure.is-missing::before{
+  content:'把这张照片换成你的 · 编辑 our-surprises-config.js'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  padding:32px; text-align:center; color:rgba(247,225,184,.72); font-size:14px; letter-spacing:.08em; line-height:1.8;
+  background:repeating-linear-gradient(45deg, rgba(255,215,150,.04) 0 12px, transparent 12px 24px);
+}
+.surprise-copy{ position:relative; display:flex; flex-direction:column; justify-content:center; padding:clamp(28px,4vw,60px) clamp(26px,3.6vw,54px); min-width:0; }
+.surprise-kicker{ display:flex; align-items:center; gap:11px; margin:0 0 22px; color:#dcbb88; font-size:12px; letter-spacing:.2em; text-transform:uppercase; }
+.surprise-dot{ width:3px; height:3px; border-radius:50%; background:#e8c791; opacity:.8; }
+.surprise-title{ font-family:var(--serif,'Kaiti SC',serif); font-weight:500; font-size:clamp(30px,3.2vw,48px); line-height:1.45; letter-spacing:.07em; color:#f8ecd7; margin:0 0 20px; text-wrap:balance; }
+.surprise-text{ font-size:clamp(15px,1.35vw,19px); line-height:2; letter-spacing:.045em; color:rgba(238,229,212,.82); margin:0 0 30px; max-width:30em; white-space:pre-line; }
+.surprise-flourish{ display:block; width:64px; height:1px; background:linear-gradient(90deg,#e8c690, rgba(232,198,144,0)); position:relative; }
+.surprise-flourish::after{ content:'✧'; position:absolute; right:-19px; top:-11px; color:#e8c690; font-size:16px; opacity:.8; }
+.surprise-close{
+  position:absolute; z-index:3; top:15px; right:15px; width:42px; height:42px; padding:0; border-radius:50%;
+  border:1px solid rgba(255,232,190,.28); background:rgba(8,11,16,.6); color:#f2e2c5; font:300 24px/1 ui-serif,Georgia,serif;
+  cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.surprise-close:hover{ background:rgba(64,47,26,.8); border-color:rgba(255,224,166,.65); transform:rotate(90deg); }
+.surprise-close:focus-visible{ outline:2px solid #f3d59d; outline-offset:3px; }
+@media (max-width:700px){
+  .surprise-dialog{ width:calc(100vw - 20px); }
+  .surprise-card{ grid-template-columns:1fr; max-height:calc(100vh - 24px); overflow:auto; border-radius:18px; }
+  .surprise-figure{ min-height:0; height:min(43vh, 380px); }
+  .surprise-figure::after{ box-shadow:inset 0 0 50px rgba(2,4,8,.5); }
+  .surprise-copy{ padding:22px 22px 30px; }
+  .surprise-kicker{ margin-bottom:14px; font-size:11px; }
+  .surprise-title{ font-size:30px; margin-bottom:14px; }
+  .surprise-text{ font-size:15px; line-height:1.95; margin-bottom:22px; }
+  .surprise-close{ top:8px; right:8px; width:38px; height:38px; background:rgba(4,7,11,.72); }
+}
+@media (prefers-reduced-motion:reduce){
+  .surprise-spot svg, .surprise-spot .surprise-halo{ animation:none; }
+  .surprise-dialog[open]{ animation:none; }
+}
+
+/* v11.8 · surprise popup is now just the photo (no title, no text) */
+.surprise-dialog.is-photo-only{ width:fit-content; max-width:calc(100vw - 28px); }
+.surprise-dialog.is-photo-only .surprise-card{
+  display:block; width:fit-content; max-width:none; max-height:none; overflow:hidden;
+  background:#0b0e14; border-radius:16px; border:1px solid rgba(245,221,172,.28);
+  box-shadow:0 30px 100px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.4);
+}
+.surprise-dialog.is-photo-only .surprise-figure{ display:block; width:fit-content; min-height:0; height:auto; background:#0b0e14; line-height:0; }
+.surprise-dialog.is-photo-only .surprise-figure::after{ display:none; }
+.surprise-dialog.is-photo-only .surprise-figure img{
+  position:static; display:block; width:auto; height:auto; max-width:min(88vw, 1120px); max-height:86vh; object-fit:contain;
+}
+.surprise-dialog.is-photo-only .surprise-copy{ display:none; }
+.surprise-dialog.is-photo-only .surprise-close{ top:10px; right:10px; background:rgba(5,8,12,.68); }
+@media (max-width:700px){
+  .surprise-dialog.is-photo-only{ width:fit-content; max-width:calc(100vw - 16px); }
+  .surprise-dialog.is-photo-only .surprise-figure img{ max-width:94vw; max-height:80vh; }
+  .surprise-dialog.is-photo-only .surprise-card{ border-radius:12px; }
+  .surprise-dialog.is-photo-only .surprise-close{ top:6px; right:6px; width:36px; height:36px; }
+}

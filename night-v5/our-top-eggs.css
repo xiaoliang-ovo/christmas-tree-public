@@ -1,0 +1,22 @@
+/* v11.23 · topview egg photos orbiting the tree (shown by clicking the tree body) */
+#topEggOrbit{ position:absolute; inset:0; z-index:1; pointer-events:none; opacity:0; transition:opacity .55s ease; }
+#topEggOrbit.is-on{ opacity:1; }
+.top-egg-card{
+  position:absolute; left:0; top:0; width:118px; height:148px; padding:0; margin:0;
+  border:1px solid rgba(255,232,190,.5); border-radius:12px; overflow:hidden;
+  background:radial-gradient(circle at 50% 42%, #2b1f14, #07090d 78%);
+  cursor:pointer; pointer-events:none; opacity:0;
+  box-shadow:0 12px 28px rgba(0,0,0,.55), 0 0 22px rgba(255,206,130,.16);
+  will-change:transform,opacity; transform-origin:50% 50%;
+  transition:box-shadow .25s ease, border-color .25s ease; -webkit-tap-highlight-color:transparent;
+}
+#topEggOrbit.is-on .top-egg-card{ pointer-events:auto; }
+.top-egg-card img{ display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; background:#07090d; }
+.top-egg-num{ position:absolute; left:6px; top:5px; width:18px; height:18px; border-radius:50%; background:rgba(7,10,15,.78); border:1px solid rgba(246,219,170,.6); color:#f4ddb2; font:600 10px/17px ui-sans-serif,system-ui,sans-serif; text-align:center; pointer-events:none; }
+.top-egg-card:hover{ border-color:rgba(255,236,194,.9); box-shadow:0 14px 34px rgba(0,0,0,.58), 0 0 30px rgba(255,214,140,.35); }
+.top-egg-card:focus-visible{ outline:2px solid #f3d59d; outline-offset:3px; }
+@media (max-width:620px){ .top-egg-card{ width:76px; height:96px; border-radius:8px; } .top-egg-num{ width:15px; height:15px; font-size:8px; line-height:14px; left:4px; top:4px; } }
+@media (prefers-reduced-motion:reduce){ #topEggOrbit{ transition:none; } }
+
+body.top-eggs-on #topSignature{ opacity:0 !important; }
+#topSignature{ transition:opacity .3s ease; }
