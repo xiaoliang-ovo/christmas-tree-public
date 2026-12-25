@@ -30,3 +30,9 @@
 - 真实手机摄像头 / 真机 Safari 手势（仅做了 390×844 的布局与编辑面板测试；摄像头逻辑沿用 v11.28 已验证的代码）。
 - 把线上部署后的 URL 从另一网络访问（本地静态服务器 / 浏览器流程已验证）。
 - 编辑面板「导出设置」的实际浏览器下载落盘（导出 JSON 的生成逻辑与导入导入链路已验证）。
+
+## 线上 GitHub Pages
+
+- 在线：https://xiaoliang-ovo.github.io/christmas-tree-public/
+- 首次线上 smoke：HTTP 200；intro root true、readyState complete、标题正确、introPhoto 1170px、public data/editor hooks 在位；65 个资源全部加载（bad=0）；pageErrors=0、console error=0。
+- 仓库：https://github.com/xiaoliang-ovo/christmas-tree-public（Public，单一公开提交，无旧私密历史）。

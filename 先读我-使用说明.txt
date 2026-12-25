@@ -3,6 +3,9 @@
 
 这是给了公众使用的可编辑版本：所有照片、文字默认都是通用占位，可以自己换成你的故事。
 
+在线地址：https://xiaoliang-ovo.github.io/christmas-tree-public/
+公开源码：https://github.com/xiaoliang-ovo/christmas-tree-public
+
 一、最快打开（Windows）
 - 解压整个文件夹；
 - 双击「启动圣诞树.bat」；

@@ -1,5 +1,8 @@
 # 雪夜来信 · 可编辑的公众圣诞树
 
+**在线体验**：<https://xiaoliang-ovo.github.io/christmas-tree-public/>  
+**公开源码**：<https://github.com/xiaoliang-ovo/christmas-tree-public>
+
 一棵可以**自己换文字和照片**的雪夜互动圣诞树，基于 v11.28 的完整互动制作。所有默认内容都是通用占位：没有原私密版的照片、没有原私密版的姓名/祝福，也没有任何原站门禁或账号信息。
 
 ## 预览
@@ -54,7 +57,7 @@
 - Cloudflare Pages：Workers & Pages → Create → Pages → 连接仓库 → Build command 留空，Build output directory 填 `/` → Deploy。
 - 任何支持静态文件的托管/对象存储/CDN 都可以。
 
-> 你们之前遇到的“不挂梯子加载很慢”，是 Cloudflare Pages / `*.pages.dev` 在国内直连的线路问题，和这个模板本身无关。想给国内朋友直连，建议国内静态托管，或直接发离线包。
+> 海外静态托管（Cloudflare Pages / GitHub Pages 等）在国内直连都可能偏慢；如果给国内朋友看，建议国内静态托管，或直接用随附的离线包。
 
 ## 隐私说明
 
