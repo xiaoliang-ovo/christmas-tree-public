@@ -64,7 +64,7 @@
 - 本仓库只含**通用占位素材**：默认开场图、5 张“把这张照片换成你的”礼盒占位图、3 张星轨占位图、默认祝福文案。
 - 不包含原私密版的任何人物照片/视频、昵称、专属文案、聊天/回忆内容。
 - 编辑内容默认只保存在本机浏览器 `localStorage`，页面不会发送到服务器（除你部署时使用的静态托管请求外）。
-- 背景音乐是脚本合成的原创音乐盒/雪橇铃旋律（`assets/music/snow-bells.m4a`），不含原版使用的商业录音。
+- 背景音乐按你的要求保留为与私密版相同的 **Santa Tell Me — Ariana Grande**（`assets/music/santa-tell-me.m4a`）。这是商业录音，公开仓库/公开站点传播可能涉及版权；如要长期公开或商用，请换成已获授权的音乐。
 
 ## 目录
 
@@ -75,7 +75,7 @@
 | `night-v5/our-public-editor.js` / `our-public-editor.css` | 编辑面板、换图、导入导出 |
 | `night-v5/our-interlude-config.js` / `our-star-config.js` / `our-surprises-config.js` | 接入默认数据的内容配置 |
 | `night-v5/` 其余 | 粒子树、星河、手势、烟花、俯视、音乐等引擎 |
-| `assets/` | 占位图、MediaPipe wasm/模型、字体、原创音乐 |
+| `assets/` | 占位图、MediaPipe wasm/模型、字体、背景音乐 |
 | `serve-local.ps1` / `启动圣诞树.bat` | Windows 本地静态服务器 |
 | `tree-letter.html` | “把这棵树送给你”导出的独立收件页 |
 
@@ -83,6 +83,6 @@
 
 - 字体：OFL 1.1 子集，见 `assets/star-type/OFL-*.txt`、`assets/tree-type/OFL-*.txt` 与 `assets/*/SOURCES.txt`。
 - 手部追踪：MediaPipe（见 `assets/mediapipe/LICENSE.txt`）。
-- 音乐：`assets/music/snow-bells.m4a` 为脚本合成的原创旋律。
+- 音乐：按用户要求沿用 `assets/music/santa-tell-me.m4a`（Santa Tell Me — Ariana Grande）；商业录音，公开／商业使用前请自行确认版权授权。
 - 视觉/交互灵感参考：[galaxy-christmas-tree](https://zwxll.github.io/galaxy-christmas-tree/)；字体数据来源见各 `SOURCES.txt`。
 - 本模板仅供个人、非商业使用；请保留随附许可说明。

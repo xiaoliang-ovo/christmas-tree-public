@@ -1,4 +1,4 @@
-// Public edition: original synthesized music-box loop (assets/music/snow-bells.m4a); chimes unchanged.
+// v11.21 · background music: Santa Tell Me (Ariana Grande), full 3:24 track via assets/music/santa-tell-me.m4a; chimes unchanged.
 'use strict';
 
 class WinterMusic {
@@ -10,8 +10,8 @@ class WinterMusic {
     this.index = 0;
     // v11.21 · background track replaces the old generative loop; chimes still use the WebAudio speaker.
     this.audio = null;
-    this.track = 'Snow Bells';
-    this.src = './assets/music/snow-bells.m4a';
+    this.track = 'Santa Tell Me';
+    this.src = './assets/music/santa-tell-me.m4a';
     this.volume = 0.55;
   }
   async context() {
