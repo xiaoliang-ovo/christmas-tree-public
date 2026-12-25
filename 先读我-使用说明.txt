@@ -28,6 +28,6 @@
 - 也可以直接用任意静态托管放整个目录。
 
 四、说明
-- 默认占位图和默认祝福不包含原私密版的照片/文字。
+- 默认占位图和默认祝福不包含原私密版的人物照片/文字；开场的玻璃圣诞树图按原版保留。
 - 背景音乐：assets/music/santa-tell-me.m4a（Santa Tell Me，与私密版相同；商业录音，公开传播请留意版权）。
 - 字体：OFL；MediaPipe：请见 assets/mediapipe/LICENSE.txt。
